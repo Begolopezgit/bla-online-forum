@@ -1,0 +1,125 @@
+@use "../abstracts/variables" as va;
+@use "../abstracts/mixins" as mx;
+.hero__container {
+  justify-items: center;
+  position: relative;
+  @include mx.breakpoint(tablet) {
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 30px;
+  }
+
+  &-principal {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    @include mx.breakpoint(tablethorizontal) {
+      flex-direction: row;
+    }
+    &-izq {
+      @include mx.breakpoint(tablethorizontal) {
+        justify-items: left;
+        margin-top: 40px;
+      }
+    }
+    & h1 {
+      color: va.$white;
+      font-family: va.$secundary-font;
+      font-size: 45px;
+      font-weight: 700;
+      text-align: center;
+      @include mx.breakpoint(tablethorizontal) {
+        text-align: left;
+      }
+      @include mx.breakpoint(desktopxl) {
+        font-size: 60px;
+      }
+    }
+    &-description {
+      font-size: 15px;
+      color: va.$grey;
+      text-align: center;
+      margin-bottom: 20px;
+      @include mx.breakpoint(tablet) {
+        font-size: 20px;
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        text-align: left;
+      }
+    }
+    &-enlaces {
+      font-size: 14px;
+      margin-bottom: 50px;
+      text-align: center;
+      & a {
+        color: va.$white;
+        position: relative;
+        img {
+          position: relative;
+          width: 30px;
+          left: 0px;
+          top: 10px;
+        }
+      }
+      &-button {
+        @include mx.button();
+      }
+    }
+    img {
+      width: 100%;
+      position: relative;
+      left: 30px;
+      @include mx.breakpoint(tablet) {
+        left: 50px;
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        width: 60%;
+        margin-top: 30px;
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        width: 55%;
+      }
+    }
+  }
+  &-features {
+    justify-items: center;
+    margin-bottom: 30px;
+    &-content {
+      text-align: center;
+      @include mx.breakpoint(tablet) {
+        display: flex;
+      }
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: va.$white;
+      font-size: 15px;
+      font-weight: 600;
+      @include mx.breakpoint(tablet) {
+        margin-left: 20px;
+        text-align: left;
+        width: 100px;
+      }
+    }
+    img {
+      padding: 10px;
+      background-color: rgb(255, 255, 255, 0.15);
+      border-radius: 10px;
+    }
+    @include mx.breakpoint(tablet) {
+      width: 90%;
+      justify-content: center;
+      gap: 70px;
+      display: flex;
+    }
+    @include mx.breakpoint(desktop) {
+      max-width: 40%;
+      justify-content: space-between;
+      position: absolute;
+      left: 0;
+      top: 600px;
+      gap: 10px;
+    }
+  }
+}

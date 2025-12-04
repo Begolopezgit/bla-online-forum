@@ -1,0 +1,71 @@
+@use "../abstracts/mixins" as mx;
+@use "../abstracts/variables" as va;
+.header {
+  margin-bottom: 30px;
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-right: 8px;
+    margin-left: 8px;
+    & img {
+      width: 200px;
+    }
+    & ul {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      & li {
+        @include mx.reset-list();
+        & a {
+          text-decoration: none;
+          color: va.$grey;
+        }
+        :hover {
+          color: va.$white;
+        }
+      }
+    }
+    & .active {
+      color: va.$white;
+    }
+    &-nav {
+      display: none;
+      position: relative;
+      @include mx.breakpoint(tablet) {
+        display: block;
+        margin-right: 30px;
+        ::before {
+          content: "";
+          height: 5px;
+          width: 30px;
+          border-radius: 2px;
+          background-color: va.$pink;
+          position: relative;
+          top: 30px;
+          left: 50px;
+        }
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        margin-right: 70px;
+      }
+    }
+    &-hambur {
+      color: va.$white;
+      background-color: va.$pink;
+      padding: 3px 10px;
+
+      border-radius: 4px;
+      font-size: 30px;
+      @include mx.breakpoint(desktop) {
+        display: none;
+      }
+      @include mx.breakpoint(tablet) {
+        display: none;
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        display: none;
+      }
+    }
+  }
+}

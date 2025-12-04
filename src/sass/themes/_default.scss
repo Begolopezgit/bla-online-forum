@@ -1,0 +1,9 @@
+@use "../abstracts/variables" as va;
+
+html * {
+  font-family: va.$primary-font;
+}
+
+body {
+  overflow-x: hidden;
+}
